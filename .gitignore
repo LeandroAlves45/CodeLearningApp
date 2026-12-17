@@ -1,0 +1,47 @@
+# Secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Frontend
+node_modules/
+.angular/
+Frontend/dist/
+coverage/
+
+# Editors and OS
+.idea/
+.vs/
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+
+# Claude Code and copilot local files
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+.claude/tasks
+.github/prompts/
+.github/instructions/
+.github/copilot-instructions.md
+
+#docs
+blueprints-docs/
+
+# Throwaway code used to validate blueprints (D-015)
+sandbox/

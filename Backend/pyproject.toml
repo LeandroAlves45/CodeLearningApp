@@ -1,0 +1,33 @@
+# Configuração das ferramentas do backend.
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.ruff.lint]
+# Conjunto da D-006: estilo (E, W), erros (F), imports (I), nomes (N), docstrings (D),
+# anotações (ANN), bugs prováveis (B), sintaxe moderna (UP), simplificações (SIM),
+# código comentado (ERA) e regras derivadas do Pylint (PL).
+select = ["E", "W", "F", "I", "N", "D", "ANN", "B", "UP", "SIM", "ERA", "PL"]
+
+[tool.ruff.lint.pydocstyle]
+# Secções Args:, Returns:, Raises: (D-006, D-016).
+convention = "google"
+
+[tool.ruff.lint.isort]
+# Sem isto o Ruff pode ordenar "app" junto com as bibliotecas externas (D-006).
+known-first-party = ["app"]
+
+[tool.ruff.lint.per-file-ignores]
+# PLR2004 queixa-se de números "mágicos". Nos testes, assert status == 200 é o mais claro.
+"tests/**/*.py" = ["PLR2004"]
+
+[tool.pytest]
+# Tabela nativa do pytest 9 (antes era [tool.pytest.ini_options], com valores em texto).
+minversion = "9.0"
+testpaths = ["tests"]
+# Põe Backend/ no sys.path, para os testes fazerem "import app" sem instalar nada.
+pythonpath = ["."]
+# -ra mostra no fim o motivo de testes saltados ou falhados.
+# --strict-markers transforma um marker mal escrito em erro, em vez de ser ignorado.
+addopts = ["-ra", "--strict-markers"]

@@ -1,0 +1,57 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "db: up",
+      "type": "shell",
+      "command": "docker compose up -d db",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "db: down",
+      "type": "shell",
+      "command": "docker compose down",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "api: run",
+      "type": "shell",
+      "command": "${workspaceFolder}/Backend/.venv/Scripts/python.exe -m uvicorn app.main:app --reload",
+      "options": { "cwd": "${workspaceFolder}/Backend" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "test: pytest",
+      "type": "shell",
+      "command": "${workspaceFolder}/Backend/.venv/Scripts/python.exe -m pytest",
+      "options": { "cwd": "${workspaceFolder}/Backend" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "lint: ruff check",
+      "type": "shell",
+      "command": "${workspaceFolder}/Backend/.venv/Scripts/python.exe -m ruff check .",
+      "options": { "cwd": "${workspaceFolder}/Backend" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "lint: ruff format",
+      "type": "shell",
+      "command": "${workspaceFolder}/Backend/.venv/Scripts/python.exe -m ruff format .",
+      "options": { "cwd": "${workspaceFolder}/Backend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "db: migrate to head",
+      "type": "shell",
+      "command": "${workspaceFolder}/Backend/.venv/Scripts/python.exe -m alembic upgrade head",
+      "options": { "cwd": "${workspaceFolder}/Backend" },
+      "problemMatcher": []
+    }
+  ]
+}
